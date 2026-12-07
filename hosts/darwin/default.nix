@@ -9,6 +9,7 @@
 
 let
   user = "patrick";
+  karamdBar = karamd.packages."${pkgs.stdenv.hostPlatform.system}".karamd-bar;
 
 in
 {
@@ -105,7 +106,7 @@ in
       agenix.packages."${pkgs.stdenv.hostPlatform.system}".default
       # Prebuilt release binary and menu bar app, no local compile.
       karamd.packages."${pkgs.stdenv.hostPlatform.system}".karamd-bin
-      karamd.packages."${pkgs.stdenv.hostPlatform.system}".karamd-bar
+      karamdBar
       tg-search.packages."${pkgs.stdenv.hostPlatform.system}".default
     ]
     ++ (import ../../modules/shared/packages.nix { inherit pkgs; });
@@ -123,6 +124,20 @@ in
           echo "Installing Rosetta 2..."
           /usr/sbin/softwareupdate --install-rosetta --agree-to-license
         fi
+      fi
+    '';
+
+    activationScripts.postActivation.text = ''
+      # A running KaramdBar keeps the old binary; restart it when the package changed.
+      stamp=/var/lib/karamd-bar-store-path
+      if [ "$(cat "$stamp" 2>/dev/null)" != "${karamdBar}" ]; then
+        if pgrep -x KaramdBar >/dev/null; then
+          pkill -x KaramdBar || true
+          sleep 1
+          launchctl asuser "$(id -u ${user})" sudo -u ${user} /usr/bin/open -a "/Applications/Nix Apps/KaramdBar.app"
+        fi
+        mkdir -p /var/lib
+        echo "${karamdBar}" > "$stamp"
       fi
     '';
 
