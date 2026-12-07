@@ -220,11 +220,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796159133,
-        "narHash": "sha256-PyxgyUUfhvf360RkjRKorwk9jwkFhwxPcAOWoDnVDL8=",
+        "lastModified": 1796647945,
+        "narHash": "sha256-KA5JaFZBornRirNjzWbaOiwldSM0A2eZ+rCvZq/JwzI=",
         "owner": "PatrickLerner",
         "repo": "karamd",
-        "rev": "559ee6301536fcaac8c0069c3cde0c5b9f0b4e79",
+        "rev": "e4bf33284d656f54143bf23f5043073091d9ced0",
         "type": "github"
       },
       "original": {
